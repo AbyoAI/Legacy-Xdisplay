@@ -1,0 +1,12 @@
+#!/bin/bash
+args=()
+for a in "$@"; do
+  case "$a" in
+    -lgcc_eh|-lgcc|-lmsvcrt|-lmingw32|-lmingwex|-lmoldname|-lpthread|-lwinpthread|-l:libpthread.a) ;;
+    *crt2.o|*dllcrt2.o|*rsbegin.o|*rsend.o) ;;
+    -lwindows.0.52.0) args+=("/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows_x86_64_gnu-0.52.6/lib/libwindows.0.52.0.a");;
+    -lsynchronization) args+=("-lapi-ms-win-core-synch-l1-2-0");;
+    *) args+=("$a");;
+  esac
+done
+exec python3 -m ziglang cc -target x86_64-windows-gnu "${args[@]}" /tmp/zig/stub.o

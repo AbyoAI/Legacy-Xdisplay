@@ -1,0 +1,16 @@
+name: build-host
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test + build
+        working-directory: host
+        run: |
+          cargo test --lib
+          cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xdisplay-host-windows
+          path: host/target/release/xdisplay-host.exe
